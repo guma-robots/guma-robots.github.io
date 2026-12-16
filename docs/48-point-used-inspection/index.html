@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>48-Point Used Unitree Robot Inspection & 20 Veto Gates (NJ-01..NJ-48)</title>
+  <meta name="description" content="Screen used Unitree G1, Go2, and B2 robots across all 20 veto gates including cloud unbinding, SDK2 tier, and BMS SOH.">
+  <link rel="canonical" href="https://guma-robots.github.io/docs/48-point-used-inspection/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23052E16' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="48-Point Used Unitree Robot Inspection & 20 Veto Gates (NJ-01..NJ-48)">
+  <meta property="og:description" content="Screen used Unitree G1, Go2, and B2 robots across all 20 veto gates including cloud unbinding, SDK2 tier, and BMS SOH.">
+  <meta property="og:url" content="https://guma-robots.github.io/docs/48-point-used-inspection/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "48-Point Used Unitree Robot Inspection & 20 Veto Gates (NJ-01..NJ-48)",
+    "description": "Screen used Unitree G1, Go2, and B2 robots across all 20 veto gates including cloud unbinding, SDK2 tier, and BMS SOH.",
+    "url": "https://guma-robots.github.io/docs/48-point-used-inspection/",
+    "author": {"@type": "Organization", "name": "GUMA Robots Engineering"}
+  }
+  </script>
+  <style>
+:root { --bg:#090D16; --panel:#111827; --panel2:#1E293B; --border:#2D3748; --text:#F1F5F9; --muted:#94A3B8; --accent:#10B981; --blue:#38BDF8; --amber:#F59E0B; --red:#F87171; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.62; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:13px; color:var(--muted); }
+.nav { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 22px; font-size:13.5px; }
+.nav a { padding:5px 10px; background:var(--panel); border:1px solid var(--border); border-radius:6px; color:var(--text); }
+.nav a.active { border-color:var(--accent); color:#6EE7B7; }
+h1 { font-size:clamp(24px,3.6vw,34px); margin:8px 0 12px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 10px; }
+h3 { font-size:17px; margin:18px 0 8px; }
+p { color:#CBD5E1; margin:0 0 14px; }
+pre { background:#0B1120; border:1px solid #334155; border-radius:8px; padding:14px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:#E2E8F0; }
+code { background:#1E293B; padding:2px 6px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92em; color:#7DD3FC; }
+pre code { background:none; padding:0; color:inherit; }
+table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:14px 0; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:13.5px; }
+th { background:var(--panel2); color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; }
+.btn { display:inline-block; padding:9px 14px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--border); background:var(--panel2); color:var(--text); margin-right:8px; margin-bottom:8px; }
+.btn-primary { background:var(--accent); color:#052E16; border-color:var(--accent); }
+footer { margin-top:42px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="/"><strong>GUMA Robots Field Kit</strong></a> · Unitree Open-Source Docs</div>
+    <div><a href="https://github.com/guma-robots">GitHub Org</a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=topbar&amp;utm_campaign=docs">Fleet Quote</a></div>
+  </div>
+  <nav class="nav"><a href="/" class="">Field Kit Home</a><a href="/docs/cyclonedds-errors/" class="">CycloneDDS Errors</a><a href="/docs/g1-go2-b2-network-binding/" class="">G1/Go2/B2 NIC Setup</a><a href="/docs/48-point-used-inspection/" class="active">48-Pt Used Guide</a><a href="/docs/humanoid-daq-episode-qa/" class="">DAQ Episode QA</a><a href="/articles/unitree-ros2-cyclonedds-day1-troubleshooting/" class="">Article: Day-1 DDS Fix</a><a href="/articles/used-unitree-g1-go2-48pt-sdk2-checklist/" class="">Article: 30-Min Used Audit</a></nav>
+  
+<h1>48-Point Pre-Owned Unitree Inspection (<code>NJ-01..NJ-48</code>) &amp; 20 Veto Gates</h1>
+<p>Buying a used Unitree G1, Go2, B2, or multi-brand robot without checking cloud unbinding, SDK2 tier, and BMS cell voltage delta leads to bricked hardware. Run our zero-dependency CLI to enforce all 20 veto gates offline.</p>
+
+<pre><code>pip install https://github.com/guma-robots/unitree-used-inspection-cli/releases/download/v1.0.0/unitree_used_inspection_cli-1.0.0-py3-none-any.whl
+unitree-used-inspect audit examples/sample_go2_fail_locked.json --strict</code></pre>
+
+<h2>All 20 Mandatory Veto Gates (Auto-Reject on Failure)</h2>
+<table>
+  <thead><tr><th>Code</th><th>Dimension</th><th>Checkpoint</th><th>Veto Pass Bound</th></tr></thead>
+  <tbody><tr><td><code>NJ-02</code></td><td>structural</td><td><strong>Main frame & skeleton alignment</strong></td><td>Symmetry deviation <= 2.0 mm; zero drop deformation</td></tr><tr><td><code>NJ-04</code></td><td>structural</td><td><strong>Critical fasteners & tamper seals</strong></td><td>No unauthorized stripped screws; official repair receipts attached if opened</td></tr><tr><td><code>NJ-08</code></td><td>actuators</td><td><strong>All DoF actuators online at boot</strong></td><td>100% CAN/EtherCAT actuator nodes online with zero fault codes</td></tr><tr><td><code>NJ-10</code></td><td>actuators</td><td><strong>No-load full-range limit sweep</strong></td><td>Smooth traversal across soft/hard limits without binding</td></tr><tr><td><code>NJ-12</code></td><td>actuators</td><td><strong>Servo acoustic noise inspection</strong></td><td>No grinding/gear-skip noise; <= +5 dB above baseline at 50 cm</td></tr><tr><td><code>NJ-14</code></td><td>actuators</td><td><strong>Electromagnetic brake hold test</strong></td><td>Instantaneous lock on E-stop cut-off without slow sag</td></tr><tr><td><code>NJ-16</code></td><td>compute_comms</td><td><strong>Compute SKU & RAM/GPU parity</strong></td><td>CPU/Orin/RAM matches declared trim (AIR/PRO/EDU) with zero downgrade</td></tr><tr><td><code>NJ-17</code></td><td>compute_comms</td><td><strong>Mainboard liquid/burn/bodge inspection</strong></td><td>Zero corrosion, burn marks, or unauthorized jumper wires</td></tr><tr><td><code>NJ-20</code></td><td>compute_comms</td><td><strong>Hardware & remote E-Stop cutoff</strong></td><td>100% millisecond power cut & deterministic reset on chassis + remote</td></tr><tr><td><code>NJ-23</code></td><td>sensors</td><td><strong>LiDAR dome & 360-deg point cloud</strong></td><td>No blind sectors or heavy stray noise; optical dome unoccluded</td></tr><tr><td><code>NJ-25</code></td><td>sensors</td><td><strong>IMU 60 s static bias stability</strong></td><td>Stable static accel/gyro bias over 60 s with zero step jumps</td></tr><tr><td><code>NJ-30</code></td><td>battery</td><td><strong>Battery pack physical safety</strong></td><td>Zero swelling, leakage, drop dents, or scorched terminals</td></tr><tr><td><code>NJ-33</code></td><td>battery</td><td><strong>Per-cell voltage delta balance</strong></td><td>Max cell delta <= 50 mV under full and low charge states</td></tr><tr><td><code>NJ-35</code></td><td>battery</td><td><strong>15-min loaded discharge linearity</strong></td><td>Smooth voltage discharge curve with zero sudden drop-offs</td></tr><tr><td><code>NJ-36</code></td><td>ownership_sdk</td><td><strong>Three-way serial number parity</strong></td><td>Chassis nameplate SN == OS SN == invoice/box SN (100% match)</td></tr><tr><td><code>NJ-37</code></td><td>ownership_sdk</td><td><strong>Official cloud/app unbinding verified</strong></td><td>Clean re-bind test succeeds; zero activation/rental/enterprise locks</td></tr><tr><td><code>NJ-41</code></td><td>ownership_sdk</td><td><strong>Legal provenance & declassification</strong></td><td>Purchase proof / corporate disposal sheet + legal provenance signed</td></tr><tr><td><code>NJ-42</code></td><td>dynamic_burnin</td><td><strong>5x stand-sit / reset cycle</strong></td><td>5 consecutive cycles with zero jitter, leg collapse, or faults</td></tr><tr><td><code>NJ-47</code></td><td>dynamic_burnin</td><td><strong>30-min full-system burn-in run</strong></td><td>30 min continuous locomotion+sensors+comms with zero drops/overheat</td></tr><tr><td><code>NJ-48</code></td><td>dynamic_burnin</td><td><strong>Factory reset & tamper-seal QR</strong></td><td>100% seller Wi-Fi/map/biometric wipe + tamper seal & QR report</td></tr></tbody>
+</table>
+
+<div class="card">
+  <a class="btn btn-primary" href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">Open Live TCO &amp; 48-Pt Space Calculator</a>
+  <a class="btn" href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=48pt_doc&amp;utm_campaign=docs">Official JiFuBao 48-Pt Video Protocol</a>
+  <a class="btn" href="https://github.com/guma-robots/unitree-used-inspection-cli">View CLI Repo (7/7 pytest)</a>
+</div>
+
+  <footer>
+    Maintained by <a href="https://www.lllrobots.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">GUMA Robots Engineering</a> ·
+    <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">JiFuBao 48-Pt Inspection</a> ·
+    <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">HF Space TCO Calculator</a> ·
+    Always validate policies in <code>unitree_mujoco</code> or Isaac Lab with a gantry &amp; wired E-stop before live actuation.
+  </footer>
+</div>
+</body>
+</html>

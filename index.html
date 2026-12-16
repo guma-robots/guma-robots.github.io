@@ -132,6 +132,14 @@
       <a class="btn btn-amber" href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">Open Live TCO &amp; 48-Pt Space</a>
       <a class="btn" href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=hero&amp;utm_campaign=guma-robots-github-io">Hardware Quote (EXW/FOB/DDP)</a>
     </div>
+    <div class="cta-row" style="margin-top:8px;">
+      <a class="btn" href="/docs/cyclonedds-errors/">CycloneDDS Error Codes</a>
+      <a class="btn" href="/docs/g1-go2-b2-network-binding/">G1/Go2/B2 NIC &amp; Ports</a>
+      <a class="btn" href="/docs/48-point-used-inspection/">48-Pt Veto Gates</a>
+      <a class="btn" href="/docs/humanoid-daq-episode-qa/">DAQ Episode QA</a>
+      <a class="btn" href="/articles/unitree-ros2-cyclonedds-day1-troubleshooting/">Day-1 DDS Article</a>
+      <a class="btn" href="/articles/used-unitree-g1-go2-48pt-sdk2-checklist/">30-Min Used Audit Article</a>
+    </div>
   </div>
 
   <div class="grid-3">
@@ -139,19 +147,19 @@
       <div><span class="tag">MIT · 10/10 pytest</span><span class="tag tag-blue">ROS 2 Humble/Jazzy</span></div>
       <h3><a href="https://github.com/guma-robots/unitree-cyclonedds-doctor">1. unitree-cyclonedds-doctor</a></h3>
       <p>Catches <code>ROS_LOCALHOST_ONLY=1</code>, Jazzy <code>LOCALHOST</code> discovery, Wi-Fi/Docker NIC leaks, MTU fragmentation, and generates clean <code>cyclonedds.xml</code>.</p>
-      <div class="codebox" id="cmd1">pip install git+https://github.com/guma-robots/unitree-cyclonedds-doctor.git &amp;&amp; unitree-cyclonedds-doctor diagnose --robot g1<button class="copy-btn" onclick="copyById('cmd1', this)">Copy</button></div>
+      <div class="codebox" id="cmd1">pip install https://github.com/guma-robots/unitree-cyclonedds-doctor/releases/download/v1.0.0/unitree_cyclonedds_doctor-1.0.0-py3-none-any.whl &amp;&amp; unitree-cyclonedds-doctor diagnose --robot g1<button class="copy-btn" onclick="copyById('cmd1', this)">Copy</button></div>
     </div>
     <div class="card">
       <div><span class="tag">MIT · 7/7 pytest</span><span class="tag tag-blue">NJ-01..NJ-48</span></div>
       <h3><a href="https://github.com/guma-robots/unitree-used-inspection-cli">2. unitree-used-inspection-cli</a></h3>
       <p>Screens used Unitree &amp; multi-brand robots across 20 veto gates: cloud unbinding, SDK2 tier parity (EDU vs Air/Pro), BMS SOH &amp; cell delta, and 30-min burn-in.</p>
-      <div class="codebox" id="cmd2">pip install git+https://github.com/guma-robots/unitree-used-inspection-cli.git &amp;&amp; unitree-used-inspect list-checks --weight veto<button class="copy-btn" onclick="copyById('cmd2', this)">Copy</button></div>
+      <div class="codebox" id="cmd2">pip install https://github.com/guma-robots/unitree-used-inspection-cli/releases/download/v1.0.0/unitree_used_inspection_cli-1.0.0-py3-none-any.whl &amp;&amp; unitree-used-inspect list-checks --weight veto<button class="copy-btn" onclick="copyById('cmd2', this)">Copy</button></div>
     </div>
     <div class="card">
       <div><span class="tag">MIT · 10/10 pytest</span><span class="tag tag-blue">LeRobot / HDF5</span></div>
       <h3><a href="https://github.com/guma-robots/humanoid-daq-audit">3. humanoid-daq-audit</a></h3>
       <p>Catches dropped frames, joint velocity spikes, frozen sensors, RGB-D timestamp drift, and force anomalies before burning GPU training hours.</p>
-      <div class="codebox" id="cmd3">pip install git+https://github.com/guma-robots/humanoid-daq-audit.git &amp;&amp; humanoid-daq-audit generate-demo --out-dir ./daq_demo<button class="copy-btn" onclick="copyById('cmd3', this)">Copy</button></div>
+      <div class="codebox" id="cmd3">pip install https://github.com/guma-robots/humanoid-daq-audit/releases/download/v1.0.0/humanoid_daq_audit-1.0.0-py3-none-any.whl &amp;&amp; humanoid-daq-audit generate-demo --out-dir ./daq_demo<button class="copy-btn" onclick="copyById('cmd3', this)">Copy</button></div>
     </div>
   </div>
 

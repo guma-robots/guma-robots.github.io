@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree G1, Go2, B2 Wired NIC & CycloneDDS XML Binding Guide</title>
+  <meta name="description" content="Generate cyclonedds.xml, open UFW RTPS UDP 7400:7421, and tune Linux kernel UDP buffers for Unitree robots.">
+  <link rel="canonical" href="https://guma-robots.github.io/docs/g1-go2-b2-network-binding/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23052E16' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Unitree G1, Go2, B2 Wired NIC & CycloneDDS XML Binding Guide">
+  <meta property="og:description" content="Generate cyclonedds.xml, open UFW RTPS UDP 7400:7421, and tune Linux kernel UDP buffers for Unitree robots.">
+  <meta property="og:url" content="https://guma-robots.github.io/docs/g1-go2-b2-network-binding/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Unitree G1, Go2, B2 Wired NIC & CycloneDDS XML Binding Guide",
+    "description": "Generate cyclonedds.xml, open UFW RTPS UDP 7400:7421, and tune Linux kernel UDP buffers for Unitree robots.",
+    "url": "https://guma-robots.github.io/docs/g1-go2-b2-network-binding/",
+    "author": {"@type": "Organization", "name": "GUMA Robots Engineering"}
+  }
+  </script>
+  <style>
+:root { --bg:#090D16; --panel:#111827; --panel2:#1E293B; --border:#2D3748; --text:#F1F5F9; --muted:#94A3B8; --accent:#10B981; --blue:#38BDF8; --amber:#F59E0B; --red:#F87171; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.62; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:13px; color:var(--muted); }
+.nav { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 22px; font-size:13.5px; }
+.nav a { padding:5px 10px; background:var(--panel); border:1px solid var(--border); border-radius:6px; color:var(--text); }
+.nav a.active { border-color:var(--accent); color:#6EE7B7; }
+h1 { font-size:clamp(24px,3.6vw,34px); margin:8px 0 12px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 10px; }
+h3 { font-size:17px; margin:18px 0 8px; }
+p { color:#CBD5E1; margin:0 0 14px; }
+pre { background:#0B1120; border:1px solid #334155; border-radius:8px; padding:14px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:#E2E8F0; }
+code { background:#1E293B; padding:2px 6px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92em; color:#7DD3FC; }
+pre code { background:none; padding:0; color:inherit; }
+table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:14px 0; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:13.5px; }
+th { background:var(--panel2); color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; }
+.btn { display:inline-block; padding:9px 14px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--border); background:var(--panel2); color:var(--text); margin-right:8px; margin-bottom:8px; }
+.btn-primary { background:var(--accent); color:#052E16; border-color:var(--accent); }
+footer { margin-top:42px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="/"><strong>GUMA Robots Field Kit</strong></a> · Unitree Open-Source Docs</div>
+    <div><a href="https://github.com/guma-robots">GitHub Org</a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=topbar&amp;utm_campaign=docs">Fleet Quote</a></div>
+  </div>
+  <nav class="nav"><a href="/" class="">Field Kit Home</a><a href="/docs/cyclonedds-errors/" class="">CycloneDDS Errors</a><a href="/docs/g1-go2-b2-network-binding/" class="active">G1/Go2/B2 NIC Setup</a><a href="/docs/48-point-used-inspection/" class="">48-Pt Used Guide</a><a href="/docs/humanoid-daq-episode-qa/" class="">DAQ Episode QA</a><a href="/articles/unitree-ros2-cyclonedds-day1-troubleshooting/" class="">Article: Day-1 DDS Fix</a><a href="/articles/used-unitree-g1-go2-48pt-sdk2-checklist/" class="">Article: 30-Min Used Audit</a></nav>
+  
+<h1>Unitree G1, Go2, B2 &amp; R1 Wired NIC, CycloneDDS XML &amp; Docker Binding</h1>
+<p>Every Unitree EDU platform runs RTPS UDP discovery on top of your wired Gigabit Ethernet adapter. Never let ROS 2 probe Wi-Fi, Docker bridges, or VPN tunnels.</p>
+
+<h2>1. Generate a Pitfall-Proof cyclonedds.xml</h2>
+<pre><code># Multicast LAN (direct cable or multicast-enabled lab switch)
+unitree-cyclonedds-doctor generate-xml --iface eth0 --robot g1 --out cyclonedds.xml
+
+# Unicast peer fallback (switches that drop 239.255.0.1 multicast)
+unitree-cyclonedds-doctor generate-xml --iface eth0 --robot b2 --peer-ip 198.51.100.10 --out cyclonedds.xml
+
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+export CYCLONEDDS_URI=file://$PWD/cyclonedds.xml</code></pre>
+
+<h2>2. Exact RTPS UDP Ports for UFW / iptables (Domain 0)</h2>
+<pre><code>$ unitree-cyclonedds-doctor ports --domain-id 0
+{
+  "domain_id": 0,
+  "port_base": 7400,
+  "discovery_multicast_udp": 7400,
+  "user_multicast_udp": 7401,
+  "multicast_group": "239.255.0.1",
+  "ufw_range_hint": "7400:7421/udp"
+}
+
+# Allow RTPS UDP on wired lab NIC
+sudo ufw allow in on eth0 proto udp to any port 7400:7421</code></pre>
+
+<h2>3. Linux Kernel UDP Buffers &amp; Docker Host Networking</h2>
+<pre><code># Prevent point-cloud &amp; 500 Hz LowState buffer drops
+sudo sysctl -w net.core.rmem_max=10485760 net.core.wmem_max=2097152</code></pre>
+<p>For turnkey ROS 2 Humble/Jazzy <code>network_mode: host</code> Docker containers, use companion repo <a href="https://github.com/guma-robots/unitree-sim2real-preflight-bench"><code>unitree-sim2real-preflight-bench</code></a>.</p>
+
+<div class="card">
+  <a class="btn btn-primary" href="https://github.com/guma-robots/unitree-cyclonedds-doctor/releases/tag/v1.0.0">Download Wheel v1.0.0</a>
+  <a class="btn" href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=nic_guide&amp;utm_campaign=docs">EDU Hardware Availability &amp; Quote</a>
+</div>
+
+  <footer>
+    Maintained by <a href="https://www.lllrobots.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">GUMA Robots Engineering</a> ·
+    <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">JiFuBao 48-Pt Inspection</a> ·
+    <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">HF Space TCO Calculator</a> ·
+    Always validate policies in <code>unitree_mujoco</code> or Isaac Lab with a gantry &amp; wired E-stop before live actuation.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree ROS 2 & CycloneDDS Error Codes & Exact Fixes | GUMA Robots</title>
+  <meta name="description" content="Fix RMW_IMPLEMENTATION, ROS_LOCALHOST_ONLY=1, Jazzy LOCALHOST, Wi-Fi NIC leaks, and MTU drops on Unitree G1, Go2, B2, and R1.">
+  <link rel="canonical" href="https://guma-robots.github.io/docs/cyclonedds-errors/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23052E16' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Unitree ROS 2 & CycloneDDS Error Codes & Exact Fixes | GUMA Robots">
+  <meta property="og:description" content="Fix RMW_IMPLEMENTATION, ROS_LOCALHOST_ONLY=1, Jazzy LOCALHOST, Wi-Fi NIC leaks, and MTU drops on Unitree G1, Go2, B2, and R1.">
+  <meta property="og:url" content="https://guma-robots.github.io/docs/cyclonedds-errors/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Unitree ROS 2 & CycloneDDS Error Codes & Exact Fixes | GUMA Robots",
+    "description": "Fix RMW_IMPLEMENTATION, ROS_LOCALHOST_ONLY=1, Jazzy LOCALHOST, Wi-Fi NIC leaks, and MTU drops on Unitree G1, Go2, B2, and R1.",
+    "url": "https://guma-robots.github.io/docs/cyclonedds-errors/",
+    "author": {"@type": "Organization", "name": "GUMA Robots Engineering"}
+  }
+  </script>
+  <style>
+:root { --bg:#090D16; --panel:#111827; --panel2:#1E293B; --border:#2D3748; --text:#F1F5F9; --muted:#94A3B8; --accent:#10B981; --blue:#38BDF8; --amber:#F59E0B; --red:#F87171; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.62; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:13px; color:var(--muted); }
+.nav { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 22px; font-size:13.5px; }
+.nav a { padding:5px 10px; background:var(--panel); border:1px solid var(--border); border-radius:6px; color:var(--text); }
+.nav a.active { border-color:var(--accent); color:#6EE7B7; }
+h1 { font-size:clamp(24px,3.6vw,34px); margin:8px 0 12px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 10px; }
+h3 { font-size:17px; margin:18px 0 8px; }
+p { color:#CBD5E1; margin:0 0 14px; }
+pre { background:#0B1120; border:1px solid #334155; border-radius:8px; padding:14px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:#E2E8F0; }
+code { background:#1E293B; padding:2px 6px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92em; color:#7DD3FC; }
+pre code { background:none; padding:0; color:inherit; }
+table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; overflow:hidden; margin:14px 0; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:13.5px; }
+th { background:var(--panel2); color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; }
+.btn { display:inline-block; padding:9px 14px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--border); background:var(--panel2); color:var(--text); margin-right:8px; margin-bottom:8px; }
+.btn-primary { background:var(--accent); color:#052E16; border-color:var(--accent); }
+footer { margin-top:42px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="/"><strong>GUMA Robots Field Kit</strong></a> · Unitree Open-Source Docs</div>
+    <div><a href="https://github.com/guma-robots">GitHub Org</a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=topbar&amp;utm_campaign=docs">Fleet Quote</a></div>
+  </div>
+  <nav class="nav"><a href="/" class="">Field Kit Home</a><a href="/docs/cyclonedds-errors/" class="active">CycloneDDS Errors</a><a href="/docs/g1-go2-b2-network-binding/" class="">G1/Go2/B2 NIC Setup</a><a href="/docs/48-point-used-inspection/" class="">48-Pt Used Guide</a><a href="/docs/humanoid-daq-episode-qa/" class="">DAQ Episode QA</a><a href="/articles/unitree-ros2-cyclonedds-day1-troubleshooting/" class="">Article: Day-1 DDS Fix</a><a href="/articles/used-unitree-g1-go2-48pt-sdk2-checklist/" class="">Article: 30-Min Used Audit</a></nav>
+  
+<h1>Unitree ROS 2 &amp; CycloneDDS Error Codes: 6 Day-1 Traps and Exact Fixes</h1>
+<p>If <code>ros2 topic list</code> is empty or <code>rt/lowstate</code> drops frames on Unitree G1, Go2, B2, or R1, one of six host network traps is almost always the cause. Run <code>unitree-cyclonedds-doctor</code> once to pinpoint which rule failed.</p>
+
+<pre><code>pip install https://github.com/guma-robots/unitree-cyclonedds-doctor/releases/download/v1.0.0/unitree_cyclonedds_doctor-1.0.0-py3-none-any.whl
+unitree-cyclonedds-doctor diagnose --robot g1</code></pre>
+
+<table>
+  <thead><tr><th>Error / Symptom</th><th>Root Cause</th><th>Exact Fix</th></tr></thead>
+  <tbody>
+    <tr><td><code>RMW_IMPLEMENTATION</code> mismatch</td><td>ROS 2 defaults to FastDDS instead of <code>rmw_cyclonedds_cpp</code></td><td><code>export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp</code></td></tr>
+    <tr><td><code>ROS_LOCALHOST_ONLY=1</code></td><td>Blocks all UDP discovery packets outside <code>127.0.0.1</code></td><td><code>unset ROS_LOCALHOST_ONLY</code> (or <code>=0</code>)</td></tr>
+    <tr><td><code>ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST</code></td><td>ROS 2 Jazzy default trap isolating nodes from physical robots</td><td><code>export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET</code></td></tr>
+    <tr><td><code>NO_PINNED_NIC</code> / <code>SUSPECT_NIC</code></td><td>CycloneDDS binds <code>wlan0</code>, <code>docker0</code>, or <code>tailscale0</code></td><td>Pin wired NIC in <code>cyclonedds.xml</code> via <code>generate-xml --iface eth0</code></td></tr>
+    <tr><td><code>MULTICAST_OFF_NO_PEERS</code></td><td><code>AllowMulticast=false</code> set without any <code>&lt;Peer Address="..."/&gt;</code></td><td>Pass <code>--peer-ip &lt;ROBOT_LAN_IP&gt;</code> when generating XML</td></tr>
+    <tr><td><code>OVERSIZE_MESSAGE</code> / <code>rmem_max</code> low</td><td><code>MaxMessageSize &gt; 1472B</code> fragments on 1500 MTU or drops LiDAR bursts</td><td>Set <code>1472B / 1400B</code> + <code>sudo sysctl -w net.core.rmem_max=10485760</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Real CLI Output Catching Broken XML &amp; Env Traps</h2>
+<pre><code>$ unitree-cyclonedds-doctor diagnose --robot g1 --xml examples/sample_cyclonedds_bad.xml
+unitree-cyclonedds-doctor v1.0.0 | Robot: Unitree G1 / G1 EDU (29-DoF) | Domain: 0
+Verdict: FAIL (errors=1, warnings=5)
+UDP Probe: loopback=3/3 avg=0.176ms | multicast_ttl0=True
+RTPS Ports: discovery_mcast=7400/udp user_mcast=7401/udp ufw=7400:7417/udp
+  [WARN] RMW_IMPLEMENTATION: Unset (ROS 2 defaults to FastDDS unless overridden).
+         fix -&gt; export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+  [ERROR] cyclonedds.xml: AllowMulticast is false without any &lt;Peers&gt;&lt;Peer Address="..."/&gt;&lt;/Peers&gt;</code></pre>
+
+<div class="card">
+  <a class="btn btn-primary" href="https://github.com/guma-robots/unitree-cyclonedds-doctor">View Repo &amp; Star</a>
+  <a class="btn" href="https://www.lllrobots.com/en/insights/unitree-ros2-cyclonedds-dex5-r1-as2-lowlevel-troubleshooting-guide.html?utm_source=github_pages&amp;utm_medium=dds_errors&amp;utm_campaign=docs">Full Low-Level Guide</a>
+  <a class="btn" href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=dds_errors&amp;utm_campaign=docs">Ask Hardware / SDK2 Team</a>
+</div>
+
+  <footer>
+    Maintained by <a href="https://www.lllrobots.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">GUMA Robots Engineering</a> ·
+    <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">JiFuBao 48-Pt Inspection</a> ·
+    <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">HF Space TCO Calculator</a> ·
+    Always validate policies in <code>unitree_mujoco</code> or Isaac Lab with a gantry &amp; wired E-stop before live actuation.
+  </footer>
+</div>
+</body>
+</html>
