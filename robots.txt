@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://guma-robots.github.io/sitemap.xml

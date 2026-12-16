@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GUMA Robots Developer Hub — Unitree ROS 2 CycloneDDS Doctor, Episode DAQ &amp; 48-Pt Used Inspection</title>
+  <meta name="description" content="Open-source zero-dependency Python CLIs for Unitree G1, R1, Go2, B2, and H2-X: 10-second CycloneDDS diagnostics, 48-point pre-owned robot inspection (NJ-01..NJ-48), and episode DAQ QA.">
+  <link rel="canonical" href="https://guma-robots.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GUMA Robots Open-Source Field Kit for Unitree &amp; Embodied Robots">
+  <meta property="og:description" content="Copyable ROS 2 CycloneDDS fixes, 48-point used inspection lookup, 212-model price bands, and zero-dep MIT CLIs.">
+  <meta property="og:url" content="https://guma-robots.github.io/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "GUMA Robots Open-Source Developer Hub",
+    "url": "https://guma-robots.github.io/",
+    "description": "Zero-dependency Python CLIs for Unitree ROS 2 CycloneDDS troubleshooting, 48-point used inspection, and episode DAQ QA.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "GUMA Robots",
+      "url": "https://www.lllrobots.com/en/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #090D16;
+      --panel: #111827;
+      --panel2: #1E293B;
+      --border: #2D3748;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --accent: #10B981;
+      --blue: #38BDF8;
+      --amber: #F59E0B;
+      --red: #F87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .lang-links a { margin-left: 10px; color: var(--muted); }
+    .lang-links a:hover { color: var(--text); }
+    .hero { padding: 28px 0 20px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 820px; margin: 0 0 18px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px;
+      border-radius: 8px; font-weight: 600; font-size: 14px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--text); cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #052E16; border-color: var(--accent); }
+    .btn-amber { background: #1E1B18; color: var(--amber); border-color: #78350F; }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; background: #064E3B; color: #6EE7B7; margin-right: 6px;
+    }
+    .tag-blue { background: #0C4A6E; color: #7DD3FC; }
+    .tag-red { background: #7F1D1D; color: #FCA5A5; }
+    .codebox {
+      position: relative; background: #0B1120; border: 1px solid #334155; border-radius: 8px;
+      padding: 12px 76px 12px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; color: #E2E8F0; overflow-x: auto; white-space: pre;
+    }
+    .copy-btn {
+      position: absolute; top: 8px; right: 8px; background: #1E293B; color: var(--blue);
+      border: 1px solid #475569; border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+    }
+    section { margin-top: 34px; }
+    section h2 { font-size: 22px; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; align-items: center; }
+    select, input[type="text"] {
+      background: var(--panel2); color: var(--text); border: 1px solid #475569;
+      border-radius: 8px; padding: 8px 12px; font-size: 14px;
+    }
+    .pill-btn {
+      background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+    }
+    .pill-btn.active { background: #064E3B; color: #A7F3D0; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 10px; overflow: hidden; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 13.5px; }
+    th { background: var(--panel2); color: var(--muted); font-weight: 600; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; max-height: 390px; overflow-y: auto; }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><strong>GUMA Robots</strong> · Open-Source Robotics Field Kit (`guma-robots`)</div>
+    <div class="lang-links">
+      <strong>EN</strong>
+      <a href="https://www.lllrobots.com/guides/?utm_source=github_pages&amp;utm_medium=nav&amp;utm_campaign=guma-robots-github-io">中文指南</a>
+      <a href="https://www.lllrobots.com/ko/wholesale-quote.html?utm_source=github_pages&amp;utm_medium=nav&amp;utm_campaign=guma-robots-github-io">한국어</a>
+      <a href="https://www.lllrobots.com/ja/wholesale-quote.html?utm_source=github_pages&amp;utm_medium=nav&amp;utm_campaign=guma-robots-github-io">日本語</a>
+      <a href="https://github.com/guma-robots">GitHub Org</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Stop Fighting Day-1 Unitree Setup &amp; Pre-Owned Risk</h1>
+    <p>Zero-dependency Python 3.10+ tools built from real Unitree G1, R1, Go2, and B2 deployments: fix ROS 2 CycloneDDS in 10 seconds, screen used robots across all 48 checkpoints, and audit LeRobot episodes before training.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/guma-robots/unitree-cyclonedds-doctor">Star unitree-cyclonedds-doctor</a>
+      <a class="btn" href="https://github.com/guma-robots/unitree-used-inspection-cli">48-Pt Used Inspection CLI</a>
+      <a class="btn" href="https://github.com/guma-robots/humanoid-daq-audit">Humanoid DAQ Audit CLI</a>
+      <a class="btn btn-amber" href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">Open Live TCO &amp; 48-Pt Space</a>
+      <a class="btn" href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=hero&amp;utm_campaign=guma-robots-github-io">Hardware Quote (EXW/FOB/DDP)</a>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div><span class="tag">MIT · 10/10 pytest</span><span class="tag tag-blue">ROS 2 Humble/Jazzy</span></div>
+      <h3><a href="https://github.com/guma-robots/unitree-cyclonedds-doctor">1. unitree-cyclonedds-doctor</a></h3>
+      <p>Catches <code>ROS_LOCALHOST_ONLY=1</code>, Jazzy <code>LOCALHOST</code> discovery, Wi-Fi/Docker NIC leaks, MTU fragmentation, and generates clean <code>cyclonedds.xml</code>.</p>
+      <div class="codebox" id="cmd1">pip install git+https://github.com/guma-robots/unitree-cyclonedds-doctor.git &amp;&amp; unitree-cyclonedds-doctor diagnose --robot g1<button class="copy-btn" onclick="copyById('cmd1', this)">Copy</button></div>
+    </div>
+    <div class="card">
+      <div><span class="tag">MIT · 7/7 pytest</span><span class="tag tag-blue">NJ-01..NJ-48</span></div>
+      <h3><a href="https://github.com/guma-robots/unitree-used-inspection-cli">2. unitree-used-inspection-cli</a></h3>
+      <p>Screens used Unitree &amp; multi-brand robots across 18 veto gates: cloud unbinding, SDK2 tier parity (EDU vs Air/Pro), BMS SOH &amp; cell delta, and 30-min burn-in.</p>
+      <div class="codebox" id="cmd2">pip install git+https://github.com/guma-robots/unitree-used-inspection-cli.git &amp;&amp; unitree-used-inspect list-checks --weight veto<button class="copy-btn" onclick="copyById('cmd2', this)">Copy</button></div>
+    </div>
+    <div class="card">
+      <div><span class="tag">MIT · 10/10 pytest</span><span class="tag tag-blue">LeRobot / HDF5</span></div>
+      <h3><a href="https://github.com/guma-robots/humanoid-daq-audit">3. humanoid-daq-audit</a></h3>
+      <p>Catches dropped frames, joint velocity spikes, frozen sensors, RGB-D timestamp drift, and force anomalies before burning GPU training hours.</p>
+      <div class="codebox" id="cmd3">pip install git+https://github.com/guma-robots/humanoid-daq-audit.git &amp;&amp; humanoid-daq-audit generate-demo --out-dir ./daq_demo<button class="copy-btn" onclick="copyById('cmd3', this)">Copy</button></div>
+    </div>
+  </div>
+
+  <section id="dds-builder">
+    <h2>ROS 2 CycloneDDS Quick-Fix Generator</h2>
+    <p class="sub">Pick your robot and wired Ethernet adapter to get copyable shell fixes and a valid <code>cyclonedds.xml</code>. No Wi-Fi leaks, no Jazzy discovery traps.</p>
+    <div class="controls">
+      <label>Robot:
+        <select id="ddsRobot" onchange="updateDdsSnippet()">
+          <option value="g1">Unitree G1 / G1 EDU (29-DoF)</option>
+          <option value="r1">Unitree R1 / R1-7a</option>
+          <option value="go2">Unitree Go2 / Go2-W (EDU)</option>
+          <option value="b2">Unitree B2 / B2-W / B2-Ex</option>
+          <option value="h2-x">Unitree H2 / H2-X (31-DoF Research)</option>
+        </select>
+      </label>
+      <label>Wired NIC:
+        <input id="ddsIface" type="text" value="eth0" oninput="updateDdsSnippet()" placeholder="eth0 or enp3s0">
+      </label>
+      <label>Unicast Peer (optional):
+        <input id="ddsPeer" type="text" value="" oninput="updateDdsSnippet()" placeholder="e.g. 198.51.100.10">
+      </label>
+    </div>
+    <div class="codebox" id="ddsOut" style="white-space: pre-wrap;"></div>
+  </section>
+
+  <section id="inspection-48pt">
+    <h2>48-Point Pre-Owned Inspection Lookup (<code>NJ-01..NJ-48</code>)</h2>
+    <p class="sub">Filter all 48 official acceptance checks from <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=section&amp;utm_campaign=guma-robots-github-io">JiFuBao (robotandpet.com)</a>. For interactive scoring and price bands, open the <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">live Hugging Face Space calculator</a>.</p>
+    <div class="controls">
+      <button class="pill-btn active" onclick="setCheckFilter('all', this)">All 48</button>
+      <button class="pill-btn" onclick="setCheckFilter('veto', this)">18 Veto Gates</button>
+      <button class="pill-btn" onclick="setCheckFilter('battery', this)">BMS Battery</button>
+      <button class="pill-btn" onclick="setCheckFilter('ownership_sdk', this)">Cloud &amp; SDK2 Tier</button>
+      <button class="pill-btn" onclick="setCheckFilter('dynamic_burnin', this)">30-Min Burn-In</button>
+      <input id="checkSearch" type="text" placeholder="Search NJ-37, SOH, SDK2, LiDAR..." oninput="renderChecks()">
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Code</th><th>Weight</th><th>Dimension</th><th>Checkpoint</th><th>Pass Bound</th></tr></thead>
+        <tbody id="checkBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="price-chart">
+    <h2>2026 New vs. Verified Used Price Bands (212-Model Catalog)</h2>
+    <p class="sub">Live sample from <a href="https://robotandpet.com/en/guides/?utm_source=github_pages&amp;utm_medium=chart&amp;utm_campaign=guma-robots-github-io">robotandpet.com</a> and <a href="https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench"><code>zbr/used-embodied-robot-valuation-48pt-bench</code></a>. Click <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">HF Space Calculator</a> for full 211-model TCO &amp; +18% export estimates.</p>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 370" width="100%" role="img" aria-label="2026 New MSRP vs Verified Used Median Price Chart">
+  <rect width="860" height="370" rx="10" fill="#0F172A" stroke="#334155"/>
+  <text x="16" y="24" fill="#F8FAFC" font-size="13" font-weight="700" font-family="ui-sans-serif,system-ui,sans-serif">2026 Reference New MSRP vs. Verified Used Median (212-Model Catalog Sample)</text>
+  <rect x="610" y="13" width="12" height="10" rx="2" fill="#475569"/><text x="627" y="22" fill="#CBD5E1" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">New MSRP</text>
+  <rect x="705" y="13" width="12" height="10" rx="2" fill="#10B981"/><text x="722" y="22" fill="#CBD5E1" font-size="11" font-family="ui-sans-serif,system-ui,sans-serif">Used Median</text>
+  <text x="16" y="61" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Unitree Go2</text><rect x="155" y="48" width="14" height="10" rx="3" fill="#475569"/><rect x="155" y="60" width="10" height="10" rx="3" fill="#10B981"/><text x="176" y="65" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥9,997 ($1,600) · Used ¥7,198 (-28%)</text><text x="16" y="99" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Unitree R1</text><rect x="155" y="86" width="42" height="10" rx="3" fill="#475569"/><rect x="155" y="98" width="30" height="10" rx="3" fill="#10B981"/><text x="204" y="103" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥29,900 ($4,900) · Used ¥21,528 (-28%)</text><text x="16" y="137" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Unitree G1</text><rect x="155" y="124" width="119" height="10" rx="3" fill="#475569"/><rect x="155" y="136" width="86" height="10" rx="3" fill="#10B981"/><text x="281" y="141" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥85,000 ($16,000) · Used ¥61,200 (-28%)</text><text x="16" y="175" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">EngineAI PM01</text><rect x="155" y="162" width="123" height="10" rx="3" fill="#475569"/><rect x="155" y="174" width="89" height="10" rx="3" fill="#10B981"/><text x="285" y="179" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥88,000 ($13,800) · Used ¥63,360 (-28%)</text><text x="16" y="213" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">AgiBot Lingxi X2</text><rect x="155" y="200" width="137" height="10" rx="3" fill="#475569"/><rect x="155" y="212" width="99" height="10" rx="3" fill="#10B981"/><text x="299" y="217" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥98,000 ($15,000) · Used ¥70,560 (-28%)</text><text x="16" y="251" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Unitree H2</text><rect x="155" y="238" width="237" height="10" rx="3" fill="#475569"/><rect x="155" y="250" width="170" height="10" rx="3" fill="#10B981"/><text x="399" y="255" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥169,000 ($29,000) · Used ¥121,680 (-28%)</text><text x="16" y="289" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">DEEP X30</text><rect x="155" y="276" width="350" height="10" rx="3" fill="#475569"/><rect x="155" y="288" width="252" height="10" rx="3" fill="#10B981"/><text x="512" y="293" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥250,000 ($42,000) · Used ¥180,000 (-28%)</text><text x="16" y="327" fill="#E2E8F0" font-size="12" font-family="ui-sans-serif,system-ui,sans-serif" font-weight="600">Unitree B2</text><rect x="155" y="314" width="419" height="10" rx="3" fill="#475569"/><rect x="155" y="326" width="343" height="10" rx="3" fill="#10B981"/><text x="581" y="331" fill="#94A3B8" font-size="11" font-family="ui-monospace,monospace">New ¥299,000 ($48,000) · Used ¥245,000 (-18%)</text>
+</svg>
+  </section>
+
+  <section id="workbenches">
+    <h2>Zero-Login Workbenches, Hugging Face Data &amp; Direct Procurement</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Online 3D &amp; DAQ Sandboxes</h3>
+        <p>Test spatial memory, 50 Hz choreography, and episode QA in your browser with zero login:</p>
+        <p>
+          <a href="https://www.lllrobots.com/studio-demo/?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">Robots Studio Sandbox</a><br>
+          <a href="https://www.lllrobots.com/motion-demo/?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">Motion Studio (8 Scenes)</a><br>
+          <a href="https://www.lllrobots.com/daq-demo/?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">DAQ Center Workbench</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3>5 Open Hugging Face Datasets</h3>
+        <p>Machine-readable JSONL benchmarks for Sim2Real, TCO, choreography, and 48-pt valuation:</p>
+        <p>
+          <a href="https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench">zbr/unitree-sim2real-preflight-bench</a><br>
+          <a href="https://huggingface.co/datasets/zbr/used-embodied-robot-valuation-48pt-bench">zbr/used-embodied-robot-valuation-48pt-bench</a><br>
+          <a href="https://huggingface.co/datasets/zbr/used-vs-new-embodied-robot-tco-2026">zbr/used-vs-new-embodied-robot-tco-2026</a><br>
+          <a href="https://huggingface.co/datasets/zbr/unitree-2026-tco-roi-benchmark">zbr/unitree-2026-tco-roi-benchmark</a><br>
+          <a href="https://huggingface.co/datasets/zbr/humanoid-stage-choreography-bench">zbr/humanoid-stage-choreography-bench</a>
+        </p>
+      </div>
+      <div class="card">
+        <h3>Fleet Quotes &amp; Used Verification</h3>
+        <p>Need EXW/FOB/DDP quotes, UN38.3 export packs, or verified pre-owned units?</p>
+        <p>
+          <a href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">Request Fleet Quote (lllrobots.com)</a><br>
+          <a href="https://www.lllrobots.com/en/wholesale-quote.html?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">Bulk R1 / G1 / Go2 / B2 Pricing</a><br>
+          <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">JiFuBao 48-Pt Video Inspection</a><br>
+          <a href="https://goomrobot.com/?utm_source=github_pages&amp;utm_medium=card&amp;utm_campaign=guma-robots-github-io">GoomRobot TCO Benchmark</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Maintained by <a href="https://www.lllrobots.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=guma-robots-github-io">GUMA Robots Engineering</a> ·
+    <a href="https://github.com/guma-robots/awesome-unitree-robotics">awesome-unitree-robotics (121 Verified Links)</a> ·
+    <a href="https://github.com/guma-robots/guma-unitree-devkit">guma-unitree-devkit (10/10 Runnable)</a> ·
+    Safety note: test policies in <code>unitree_mujoco</code> or Isaac Lab with a gantry &amp; wired E-stop before live actuation.
+  </footer>
+</div>
+
+<script>
+const CHECKLIST = [{"code": "NJ-01", "dim": "structural", "weight": "cosmetic", "title": "Chassis & housing integrity", "criterion": "Zero structural cracks/missing shells; <=3 light scuffs for Grade A"}, {"code": "NJ-02", "dim": "structural", "weight": "veto", "title": "Main frame & skeleton alignment", "criterion": "Symmetry deviation <= 2.0 mm; zero drop deformation"}, {"code": "NJ-03", "dim": "structural", "weight": "cosmetic", "title": "Joint covers & dust/water seals", "criterion": "Latches intact; seals free of aging or tearing"}, {"code": "NJ-04", "dim": "structural", "weight": "veto", "title": "Critical fasteners & tamper seals", "criterion": "No unauthorized stripped screws; official repair receipts attached if opened"}, {"code": "NJ-05", "dim": "structural", "weight": "core", "title": "Foot pads / wheels / gripper wear", "criterion": ">= 50% remaining wear life for Grade A (<30% requires replacement note)"}, {"code": "NJ-06", "dim": "structural", "weight": "core", "title": "External harness & cable jackets", "criterion": "No split insulation, crushed jackets, or exposed copper"}, {"code": "NJ-07", "dim": "structural", "weight": "cosmetic", "title": "Original accessories & flight case", "criterion": "Catalog controller, OEM charger, E-stop box, and flight case status"}, {"code": "NJ-08", "dim": "actuators", "weight": "veto", "title": "All DoF actuators online at boot", "criterion": "100% CAN/EtherCAT actuator nodes online with zero fault codes"}, {"code": "NJ-09", "dim": "actuators", "weight": "core", "title": "Joint encoder zero-offset accuracy", "criterion": "Deviation <= +-1.0 deg (manipulator arms <= +-0.1 deg)"}, {"code": "NJ-10", "dim": "actuators", "weight": "veto", "title": "No-load full-range limit sweep", "criterion": "Smooth traversal across soft/hard limits without binding"}, {"code": "NJ-11", "dim": "actuators", "weight": "core", "title": "Gearbox backlash & play check", "criterion": "Backlash within OEM factory tolerance; no clicking play"}, {"code": "NJ-12", "dim": "actuators", "weight": "veto", "title": "Servo acoustic noise inspection", "criterion": "No grinding/gear-skip noise; <= +5 dB above baseline at 50 cm"}, {"code": "NJ-13", "dim": "actuators", "weight": "core", "title": "Symmetric phase-current consistency", "criterion": "Left/right symmetric joint peak current delta <= 15%"}, {"code": "NJ-14", "dim": "actuators", "weight": "veto", "title": "Electromagnetic brake hold test", "criterion": "Instantaneous lock on E-stop cut-off without slow sag"}, {"code": "NJ-15", "dim": "actuators", "weight": "core", "title": "15-min loaded thermal rise", "criterion": "Uniform thermal profile; no localized hot spots or thermal throttling"}, {"code": "NJ-16", "dim": "compute_comms", "weight": "veto", "title": "Compute SKU & RAM/GPU parity", "criterion": "CPU/Orin/RAM matches declared trim (AIR/PRO/EDU) with zero downgrade"}, {"code": "NJ-17", "dim": "compute_comms", "weight": "veto", "title": "Mainboard liquid/burn/bodge inspection", "criterion": "Zero corrosion, burn marks, or unauthorized jumper wires"}, {"code": "NJ-18", "dim": "compute_comms", "weight": "core", "title": "GbE, USB-C, HDMI & CAN/RS485 ports", "criterion": "All standard I/O ports pass read/write & power delivery"}, {"code": "NJ-19", "dim": "compute_comms", "weight": "core", "title": "Wi-Fi / BLE / 4G-5G link stability", "criterion": "5-min 10 m telemetry & video link without drops or artifacting"}, {"code": "NJ-20", "dim": "compute_comms", "weight": "veto", "title": "Hardware & remote E-Stop cutoff", "criterion": "100% millisecond power cut & deterministic reset on chassis + remote"}, {"code": "NJ-21", "dim": "compute_comms", "weight": "core", "title": "Mic array & speaker clarity", "criterion": "Clean 3 m far-field pickup and distortion-free audio sweep"}, {"code": "NJ-22", "dim": "compute_comms", "weight": "cosmetic", "title": "Cooling fan & airflow duct health", "criterion": "Normal PWM ramp under load; no bearing whine or dust blockage"}, {"code": "NJ-23", "dim": "sensors", "weight": "veto", "title": "LiDAR dome & 360-deg point cloud", "criterion": "No blind sectors or heavy stray noise; optical dome unoccluded"}, {"code": "NJ-24", "dim": "sensors", "weight": "core", "title": "RGB-D alignment & depth accuracy", "criterion": "Depth error <= +-2% at 1-3 m; zero dead pixels or lens fungus"}, {"code": "NJ-25", "dim": "sensors", "weight": "veto", "title": "IMU 60 s static bias stability", "criterion": "Stable static accel/gyro bias over 60 s with zero step jumps"}, {"code": "NJ-26", "dim": "sensors", "weight": "core", "title": "Odometry & SLAM loop closure", "criterion": "Closed-loop map shows zero ghosting/tearing within OEM spec"}, {"code": "NJ-27", "dim": "sensors", "weight": "core", "title": "Cliff, ultrasonic & bumper sensors", "criterion": "100% obstacle/drop-off trigger response"}, {"code": "NJ-28", "dim": "sensors", "weight": "core", "title": "Foot force / 6-axis wrench calibration", "criterion": "Linear load response and clean zeroing at no-load"}, {"code": "NJ-29", "dim": "sensors", "weight": "core", "title": "Dexterous hand / gripper actuation", "criterion": "Smooth per-finger flexion & grip retention (NA if unequipped)"}, {"code": "NJ-30", "dim": "battery", "weight": "veto", "title": "Battery pack physical safety", "criterion": "Zero swelling, leakage, drop dents, or scorched terminals"}, {"code": "NJ-31", "dim": "battery", "weight": "core", "title": "BMS charge cycle count readout", "criterion": "Logged faithfully (<=50 cycles S/A; >300 requires aging discount)"}, {"code": "NJ-32", "dim": "battery", "weight": "core", "title": "BMS State of Health (SOH %)", "criterion": "SOH >= 85% optimal; 70-84% conditional; <70% reject/replace"}, {"code": "NJ-33", "dim": "battery", "weight": "veto", "title": "Per-cell voltage delta balance", "criterion": "Max cell delta <= 50 mV under full and low charge states"}, {"code": "NJ-34", "dim": "battery", "weight": "core", "title": "OEM charger power & thermal curve", "criterion": "20-min metered charge matches rated wattage without plug overheating"}, {"code": "NJ-35", "dim": "battery", "weight": "veto", "title": "15-min loaded discharge linearity", "criterion": "Smooth voltage discharge curve with zero sudden drop-offs"}, {"code": "NJ-36", "dim": "ownership_sdk", "weight": "veto", "title": "Three-way serial number parity", "criterion": "Chassis nameplate SN == OS SN == invoice/box SN (100% match)"}, {"code": "NJ-37", "dim": "ownership_sdk", "weight": "veto", "title": "Official cloud/app unbinding verified", "criterion": "Clean re-bind test succeeds; zero activation/rental/enterprise locks"}, {"code": "NJ-38", "dim": "ownership_sdk", "weight": "core", "title": "Firmware & official OTA channel", "criterion": "Stock/verified firmware able to reach official update/recovery image"}, {"code": "NJ-39", "dim": "ownership_sdk", "weight": "core", "title": "EDU / SDK2 / ROS 2 access parity", "criterion": "Live DDS/SDK2 demo verified; AIR/PRO vs EDU tier matches listing"}, {"code": "NJ-40", "dim": "ownership_sdk", "weight": "core", "title": "Controller error log & runtime hours", "criterion": "Exported error log & total hours free of major crash/water events"}, {"code": "NJ-41", "dim": "ownership_sdk", "weight": "veto", "title": "Legal provenance & declassification", "criterion": "Purchase proof / corporate disposal sheet + legal provenance signed"}, {"code": "NJ-42", "dim": "dynamic_burnin", "weight": "veto", "title": "5x stand-sit / reset cycle", "criterion": "5 consecutive cycles with zero jitter, leg collapse, or faults"}, {"code": "NJ-43", "dim": "dynamic_burnin", "weight": "core", "title": "5 m straight walk & yaw tracking", "criterion": "Minimal lateral drift; responsive yaw steering"}, {"code": "NJ-44", "dim": "dynamic_burnin", "weight": "core", "title": "10-15 deg ramp & bump traversal", "criterion": "Stable gait & attitude compensation without slipping or falling"}, {"code": "NJ-45", "dim": "dynamic_burnin", "weight": "core", "title": "5-min rated payload endurance", "criterion": "No overload trip or chassis/arm sag under rated payload"}, {"code": "NJ-46", "dim": "dynamic_burnin", "weight": "core", "title": "Gantry-tethered push recovery", "criterion": "Prompt stepping recovery under controlled push disturbance"}, {"code": "NJ-47", "dim": "dynamic_burnin", "weight": "veto", "title": "30-min full-system burn-in run", "criterion": "30 min continuous locomotion+sensors+comms with zero drops/overheat"}, {"code": "NJ-48", "dim": "dynamic_burnin", "weight": "veto", "title": "Factory reset & tamper-seal QR", "criterion": "100% seller Wi-Fi/map/biometric wipe + tamper seal & QR report"}];
+let activeFilter = 'all';
+
+function copyById(id, btn) {
+  const el = document.getElementById(id);
+  const txt = el.innerText.replace(/\n?Copy$/, '').trim();
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+}
+
+function setCheckFilter(mode, btn) {
+  activeFilter = mode;
+  document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderChecks();
+}
+
+function renderChecks() {
+  const q = (document.getElementById('checkSearch').value || '').toLowerCase().trim();
+  const rows = CHECKLIST.filter(item => {
+    if (activeFilter === 'veto' && item.weight !== 'veto') return false;
+    if (['battery', 'ownership_sdk', 'dynamic_burnin'].includes(activeFilter) && item.dim !== activeFilter) return false;
+    if (!q) return true;
+    return (item.code + ' ' + item.dim + ' ' + item.title + ' ' + item.criterion).toLowerCase().includes(q);
+  });
+  const tbody = document.getElementById('checkBody');
+  tbody.innerHTML = rows.map(r => {
+    const badge = r.weight === 'veto' ? '<span class="tag tag-red">VETO</span>' : `<span class="tag">${r.weight.toUpperCase()}</span>`;
+    return `<tr><td><code>${r.code}</code></td><td>${badge}</td><td>${r.dim}</td><td><strong>${r.title}</strong></td><td>${r.criterion}</td></tr>`;
+  }).join('');
+}
+
+function updateDdsSnippet() {
+  const robot = document.getElementById('ddsRobot').value;
+  const iface = (document.getElementById('ddsIface').value || 'eth0').trim();
+  const peer = (document.getElementById('ddsPeer').value || '').trim();
+  const peerFlag = peer ? ` --peer-ip ${peer}` : '';
+  const peerMsg = peer ? `# Unicast mode enabled for switches dropping multicast (${peer})` : `# UFW check: sudo ufw allow 7400:7417/udp`;
+  const text = `export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export ROS_LOCALHOST_ONLY=0
+export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+export ROS_DOMAIN_ID=0
+${peerMsg}
+unitree-cyclonedds-doctor generate-xml --iface ${iface} --robot ${robot}${peerFlag} --out cyclonedds.xml
+export CYCLONEDDS_URI=file://$PWD/cyclonedds.xml
+unitree-cyclonedds-doctor diagnose --robot ${robot} --xml cyclonedds.xml`;
+  const box = document.getElementById('ddsOut');
+  box.innerHTML = '';
+  box.appendChild(document.createTextNode(text));
+  const btn = document.createElement('button');
+  btn.className = 'copy-btn';
+  btn.textContent = 'Copy';
+  btn.onclick = () => copyById('ddsOut', btn);
+  box.appendChild(btn);
+}
+
+updateDdsSnippet();
+renderChecks();
+</script>
+</body>
+</html>
