@@ -6,6 +6,7 @@
   <title>GUMA Robots Developer Hub — Unitree ROS 2 CycloneDDS Doctor, Episode DAQ &amp; 48-Pt Used Inspection</title>
   <meta name="description" content="Open-source zero-dependency Python CLIs for Unitree G1, R1, Go2, B2, and H2-X: 10-second CycloneDDS diagnostics, 48-point pre-owned robot inspection (NJ-01..NJ-48), and episode DAQ QA.">
   <link rel="canonical" href="https://guma-robots.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23052E16' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GUMA Robots Open-Source Field Kit for Unitree &amp; Embodied Robots">
   <meta property="og:description" content="Copyable ROS 2 CycloneDDS fixes, 48-point used inspection lookup, 212-model price bands, and zero-dep MIT CLIs.">
@@ -143,7 +144,7 @@
     <div class="card">
       <div><span class="tag">MIT · 7/7 pytest</span><span class="tag tag-blue">NJ-01..NJ-48</span></div>
       <h3><a href="https://github.com/guma-robots/unitree-used-inspection-cli">2. unitree-used-inspection-cli</a></h3>
-      <p>Screens used Unitree &amp; multi-brand robots across 18 veto gates: cloud unbinding, SDK2 tier parity (EDU vs Air/Pro), BMS SOH &amp; cell delta, and 30-min burn-in.</p>
+      <p>Screens used Unitree &amp; multi-brand robots across 20 veto gates: cloud unbinding, SDK2 tier parity (EDU vs Air/Pro), BMS SOH &amp; cell delta, and 30-min burn-in.</p>
       <div class="codebox" id="cmd2">pip install git+https://github.com/guma-robots/unitree-used-inspection-cli.git &amp;&amp; unitree-used-inspect list-checks --weight veto<button class="copy-btn" onclick="copyById('cmd2', this)">Copy</button></div>
     </div>
     <div class="card">
@@ -182,7 +183,7 @@
     <p class="sub">Filter all 48 official acceptance checks from <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=section&amp;utm_campaign=guma-robots-github-io">JiFuBao (robotandpet.com)</a>. For interactive scoring and price bands, open the <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">live Hugging Face Space calculator</a>.</p>
     <div class="controls">
       <button class="pill-btn active" onclick="setCheckFilter('all', this)">All 48</button>
-      <button class="pill-btn" onclick="setCheckFilter('veto', this)">18 Veto Gates</button>
+      <button class="pill-btn" onclick="setCheckFilter('veto', this)">20 Veto Gates</button>
       <button class="pill-btn" onclick="setCheckFilter('battery', this)">BMS Battery</button>
       <button class="pill-btn" onclick="setCheckFilter('ownership_sdk', this)">Cloud &amp; SDK2 Tier</button>
       <button class="pill-btn" onclick="setCheckFilter('dynamic_burnin', this)">30-Min Burn-In</button>
