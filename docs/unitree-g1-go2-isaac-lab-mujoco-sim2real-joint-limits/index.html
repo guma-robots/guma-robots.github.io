@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree G1 & Go2 Isaac Lab / MuJoCo Sim2Real URDF/MJCF Joint Limits & PD Gain Reference | GUMA Robots</title>
+  <meta name="description" content="Verify Unitree G1 29-DoF and Go2 12-DoF joint indexing, URDF/MJCF soft limits, ImplicitActuatorCfg Kp/Kd gains, and sim-to-real action scaling before hardware rollout.">
+  <link rel="canonical" href="https://guma-robots.github.io/docs/unitree-g1-go2-isaac-lab-mujoco-sim2real-joint-limits/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23052E16' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Unitree G1 & Go2 Isaac Lab / MuJoCo Sim2Real URDF/MJCF Joint Limits & PD Gain Reference | GUMA Robots">
+  <meta property="og:description" content="Verify Unitree G1 29-DoF and Go2 12-DoF joint indexing, URDF/MJCF soft limits, ImplicitActuatorCfg Kp/Kd gains, and sim-to-real action scaling before hardware rollout.">
+  <meta property="og:url" content="https://guma-robots.github.io/docs/unitree-g1-go2-isaac-lab-mujoco-sim2real-joint-limits/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Unitree G1 & Go2 Isaac Lab / MuJoCo Sim2Real URDF/MJCF Joint Limits & PD Gain Reference | GUMA Robots",
+    "description": "Verify Unitree G1 29-DoF and Go2 12-DoF joint indexing, URDF/MJCF soft limits, ImplicitActuatorCfg Kp/Kd gains, and sim-to-real action scaling before hardware rollout.",
+    "url": "https://guma-robots.github.io/docs/unitree-g1-go2-isaac-lab-mujoco-sim2real-joint-limits/",
+    "author": {"@type": "Organization", "name": "GUMA Robots & JiFuBao"}
+  }
+  </script>
+  <style>
+:root { --bg:#090D16; --panel:#111827; --panel2:#1E293B; --border:#2D3748; --text:#F1F5F9; --muted:#94A3B8; --accent:#10B981; --blue:#38BDF8; --amber:#F59E0B; --red:#F87171; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.62; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:13px; color:var(--muted); }
+.nav { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 22px; font-size:13.5px; }
+.nav a { padding:5px 10px; background:var(--panel); border:1px solid var(--border); border-radius:6px; color:var(--text); }
+.nav a.active { border-color:var(--accent); color:#6EE7B7; }
+h1 { font-size:clamp(24px,3.6vw,34px); margin:8px 0 12px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 10px; }
+h3 { font-size:17px; margin:18px 0 8px; }
+p { color:#CBD5E1; margin:0 0 14px; }
+pre { background:#0B1120; border:1px solid #334155; border-radius:8px; padding:14px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:#E2E8F0; }
+code { background:#1E293B; padding:2px 6px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92em; color:#7DD3FC; overflow-wrap:anywhere; word-break:break-word; }
+pre code { background:none; padding:0; color:inherit; overflow-wrap:normal; word-break:normal; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; margin:14px 0; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:13.5px; }
+th { background:var(--panel2); color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; }
+.btn { display:inline-block; padding:9px 14px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--border); background:var(--panel2); color:var(--text); margin-right:8px; margin-bottom:8px; }
+.btn-primary { background:var(--accent); color:#052E16; border-color:var(--accent); }
+footer { margin-top:42px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="/"><strong>GUMA Robots Field Kit</strong></a> · Unitree Open-Source Docs</div>
+    <div><a href="https://github.com/guma-robots">GitHub Org</a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=topbar&amp;utm_campaign=docs">Fleet Quote</a></div>
+  </div>
+  <nav class="nav"><a href="/" class="">Field Kit Home</a><a href="/docs/cyclonedds-errors/" class="">CycloneDDS Errors</a><a href="/docs/g1-go2-b2-network-binding/" class="">G1/Go2/B2 NIC Setup</a><a href="/docs/g1-edu-sdk2-dds-timeout/" class="">G1 EDU SDK2 Timeout</a><a href="/docs/go2-wifi-ap-vs-ethernet-sdk2/" class="">Go2 Wi-Fi vs Ethernet</a><a href="/docs/unitree-r1-g1-bms-un38-3-air-freight/" class="">R1/G1 BMS & UN38.3</a><a href="/docs/unitree-g1-go2-isaac-lab-mujoco-sim2real-joint-limits/" class="active">G1/Go2 Sim2Real Gains</a><a href="/docs/48-point-used-inspection/" class="">48-Pt Used Guide</a><a href="/docs/humanoid-daq-episode-qa/" class="">DAQ Episode QA</a><a href="/articles/unitree-ros2-cyclonedds-day1-troubleshooting/" class="">Article: Day-1 DDS Fix</a><a href="/articles/used-unitree-g1-go2-48pt-sdk2-checklist/" class="">Article: 30-Min Used Audit</a></nav>
+  <h1>Unitree G1 &amp; Go2 Isaac Lab &amp; MuJoCo Sim2Real: URDF/MJCF Joint Limits &amp; PD Gain Reference</h1>
+<p>Policies that walk cleanly in Isaac Lab or <code>unitree_mujoco</code> routinely oscillate or trip over-torque faults on physical Unitree G1 EDU (29-DoF) and Go2 EDU (12-DoF) robots because of three silent mismatches: joint order remapping between USD/URDF and <code>unitree_sdk2py</code> motor indices, stiff Kp/Kd gains with zero damping margin, and unclipped joint target limits.</p>
+
+<pre><code>git clone https://github.com/guma-robots/unitree-sim2real-preflight-bench
+pip install https://github.com/guma-robots/humanoid-daq-audit/releases/download/v1.0.0/humanoid_daq_audit-1.0.0-py3-none-any.whl
+humanoid-daq-audit audit-dir --input ./episode_logs --format markdown</code></pre>
+
+<h2>1. Unitree G1 (29-DoF) &amp; Go2 (12-DoF) Baseline PD Gain Bands</h2>
+<table>
+  <thead><tr><th>Robot &amp; Joint Group</th><th>Isaac Lab / MuJoCo <code>Kp</code> (N&middot;m/rad)</th><th><code>Kd</code> (N&middot;m&middot;s/rad)</th><th>Common Sim2Real Trap</th></tr></thead>
+  <tbody>
+    <tr><td>G1 Legs: Hip Pitch/Roll &amp; Knee</td><td><code>100 - 150</code> (Knee up to <code>200</code>)</td><td><code>2.5 - 5.0</code></td><td>Too high <code>Kp</code> (&gt;220) chatters harmonic gearboxes on stiff lab concrete</td></tr>
+    <tr><td>G1 Ankles: Pitch &amp; Roll (Parallel)</td><td><code>20 - 40</code></td><td><code>1.0 - 2.0</code></td><td>Exceeding ankle pitch/roll parallel linkage bounds triggers instant E-stop</td></tr>
+    <tr><td>G1 Waist (Yaw/Roll/Pitch) &amp; Arms</td><td><code>40 - 80</code> (Wrists <code>15 - 25</code>)</td><td><code>1.0 - 2.5</code></td><td>Forgetting arm/wrist <code>sdk2</code> lock or sending <code>0</code> targets drops upper body</td></tr>
+    <tr><td>Go2 / Go2-W Legs (Hip / Thigh / Calf)</td><td><code>20 - 35</code></td><td><code>0.5 - 1.2</code></td><td>Passing <code>action_scale = 0.5</code> instead of <code>0.25</code> saturates calf torque</td></tr>
+  </tbody>
+</table>
+
+<h2>2. The Three Silent URDF / MJCF -&gt; <code>unitree_sdk2py</code> Traps</h2>
+<ul>
+  <li><strong>Joint index ordering mismatch:</strong> Isaac Lab orders articulations depth-first or alphabetically by USD tree, whereas <code>rt/lowcmd</code> expects fixed firmware motor IDs (<code>0..28</code> on G1 29-DoF; <code>FR/FL/RR/RL</code> <code>0..11</code> on Go2). Always build an explicit name-to-SDK-index lookup table and log one zero-torque dry run in <code>unitree_mujoco</code> first.</li>
+  <li><strong>Soft limits vs URDF hard stops:</strong> Keep policy target clamps <strong>5% to 8% inside URDF/MJCF mechanical limits</strong> and run <code>humanoid-daq-audit</code> on recorded sim and real rollouts to catch joint velocity spikes before live deployment.</li>
+  <li><strong>Sim-to-real Domain ID isolation:</strong> Keep <code>unitree_mujoco</code> on <code>Domain 1</code> and physical hardware on <code>Domain 0</code> via <a href="/docs/g1-edu-sdk2-dds-timeout/">G1 EDU SDK2 DDS Timeout Fixes</a> so a training loop never broadcasts into a powered robot on the lab switch.</li>
+</ul>
+
+<h2>3. Pre-Rollout Checklist Snippet (<code>Python</code>)</h2>
+<pre><code># Verify joint order &amp; Kp/Kd bounds before enabling LowCmd torque on physical G1/Go2
+assert len(sdk_joint_map) == expected_dof, "Missing SDK2 motor index mapping"
+assert max(kp_vec) &lt;= max_safe_kp and min(kd_vec) &gt;= min_safe_kd
+q_target = clip(q_default + action_scale * raw_action, urdf_lower * 0.92, urdf_upper * 0.92)</code></pre>
+
+<div class="card">
+  <a class="btn btn-primary" href="https://github.com/guma-robots/unitree-sim2real-preflight-bench">View Sim2Real Bench &amp; Star</a>
+  <a class="btn" href="https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench">HF Preflight Dataset</a>
+  <a class="btn" href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=sim2real_gains&amp;utm_campaign=docs">Ask G1 EDU / Isaac Lab Team</a>
+  <a class="btn" href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=sim2real_gains&amp;utm_campaign=docs">Verify Hardware Before Training (48-Pt)</a>
+</div>
+  <footer>
+    Maintained by <a href="https://www.lllrobots.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">GUMA Robots (Shanghai GUMA Robotics Co., Ltd. · 400-160-6010)</a> &amp; <a href="https://robotandpet.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">JiFuBao (Guangzhou Xiawa Technology Co., Ltd. · 400-110-1606)</a> ·
+    <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">JiFuBao 48-Pt Inspection</a> ·
+    <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">HF Space TCO Calculator</a> ·
+    Always validate policies in <code>unitree_mujoco</code> or Isaac Lab with a gantry &amp; wired E-stop before live actuation.
+  </footer>
+</div>
+</body>
+</html>
