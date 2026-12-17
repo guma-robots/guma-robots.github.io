@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unitree G1 EDU SDK2 DDS Timeout & Silent rt/lowstate Fixes | GUMA Robots</title>
+  <meta name="description" content="Fix ChannelFactoryInitialize timeouts, silent rt/lowstate, Orin NX wired NIC naming, and ROS 2 Jazzy localhost traps on Unitree G1 EDU.">
+  <link rel="canonical" href="https://guma-robots.github.io/docs/g1-edu-sdk2-dds-timeout/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310B981'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-weight='700' fill='%23052E16' font-family='sans-serif'%3EG%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Unitree G1 EDU SDK2 DDS Timeout & Silent rt/lowstate Fixes | GUMA Robots">
+  <meta property="og:description" content="Fix ChannelFactoryInitialize timeouts, silent rt/lowstate, Orin NX wired NIC naming, and ROS 2 Jazzy localhost traps on Unitree G1 EDU.">
+  <meta property="og:url" content="https://guma-robots.github.io/docs/g1-edu-sdk2-dds-timeout/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Unitree G1 EDU SDK2 DDS Timeout & Silent rt/lowstate Fixes | GUMA Robots",
+    "description": "Fix ChannelFactoryInitialize timeouts, silent rt/lowstate, Orin NX wired NIC naming, and ROS 2 Jazzy localhost traps on Unitree G1 EDU.",
+    "url": "https://guma-robots.github.io/docs/g1-edu-sdk2-dds-timeout/",
+    "author": {"@type": "Organization", "name": "GUMA Robots Engineering"}
+  }
+  </script>
+  <style>
+:root { --bg:#090D16; --panel:#111827; --panel2:#1E293B; --border:#2D3748; --text:#F1F5F9; --muted:#94A3B8; --accent:#10B981; --blue:#38BDF8; --amber:#F59E0B; --red:#F87171; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; line-height:1.62; }
+a { color:var(--blue); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:980px; margin:0 auto; padding:24px 18px 64px; }
+.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding-bottom:14px; border-bottom:1px solid var(--border); font-size:13px; color:var(--muted); }
+.nav { display:flex; flex-wrap:wrap; gap:12px; margin:14px 0 22px; font-size:13.5px; }
+.nav a { padding:5px 10px; background:var(--panel); border:1px solid var(--border); border-radius:6px; color:var(--text); }
+.nav a.active { border-color:var(--accent); color:#6EE7B7; }
+h1 { font-size:clamp(24px,3.6vw,34px); margin:8px 0 12px; letter-spacing:-0.02em; }
+h2 { font-size:21px; margin:28px 0 10px; }
+h3 { font-size:17px; margin:18px 0 8px; }
+p { color:#CBD5E1; margin:0 0 14px; }
+pre { background:#0B1120; border:1px solid #334155; border-radius:8px; padding:14px; overflow-x:auto; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; color:#E2E8F0; }
+code { background:#1E293B; padding:2px 6px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.92em; color:#7DD3FC; overflow-wrap:anywhere; word-break:break-word; }
+pre code { background:none; padding:0; color:inherit; overflow-wrap:normal; word-break:normal; }
+table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse:collapse; background:var(--panel); border:1px solid var(--border); border-radius:8px; margin:14px 0; }
+th, td { padding:10px 12px; border-bottom:1px solid var(--border); text-align:left; font-size:13.5px; }
+th { background:var(--panel2); color:var(--muted); }
+.card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; margin:14px 0; }
+.btn { display:inline-block; padding:9px 14px; border-radius:8px; font-weight:600; font-size:13.5px; border:1px solid var(--border); background:var(--panel2); color:var(--text); margin-right:8px; margin-bottom:8px; }
+.btn-primary { background:var(--accent); color:#052E16; border-color:var(--accent); }
+footer { margin-top:42px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div><a href="/"><strong>GUMA Robots Field Kit</strong></a> · Unitree Open-Source Docs</div>
+    <div><a href="https://github.com/guma-robots">GitHub Org</a> · <a href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=topbar&amp;utm_campaign=docs">Fleet Quote</a></div>
+  </div>
+  <nav class="nav"><a href="/" class="">Field Kit Home</a><a href="/docs/cyclonedds-errors/" class="">CycloneDDS Errors</a><a href="/docs/g1-go2-b2-network-binding/" class="">G1/Go2/B2 NIC Setup</a><a href="/docs/g1-edu-sdk2-dds-timeout/" class="active">G1 EDU SDK2 Timeout</a><a href="/docs/go2-wifi-ap-vs-ethernet-sdk2/" class="">Go2 Wi-Fi vs Ethernet</a><a href="/docs/48-point-used-inspection/" class="">48-Pt Used Guide</a><a href="/docs/humanoid-daq-episode-qa/" class="">DAQ Episode QA</a><a href="/articles/unitree-ros2-cyclonedds-day1-troubleshooting/" class="">Article: Day-1 DDS Fix</a><a href="/articles/used-unitree-g1-go2-48pt-sdk2-checklist/" class="">Article: 30-Min Used Audit</a></nav>
+  <h1>Unitree G1 EDU SDK2 DDS Timeout &amp; Silent <code>rt/lowstate</code> Fixes</h1>
+<p>When <code>unitree_sdk2py</code> hangs inside <code>ChannelFactoryInitialize(0, "eth0")</code> or <code>rt/lowstate</code> never fires on a Unitree G1 EDU (29-DoF), the robot firmware is rarely broken. Almost every timeout comes from interface naming, subnet mismatch, CycloneDDS multicast discovery, or ROS 2 Jazzy localhost defaults.</p>
+
+<pre><code>pip install https://github.com/guma-robots/unitree-cyclonedds-doctor/releases/download/v1.0.0/unitree_cyclonedds_doctor-1.0.0-py3-none-any.whl
+unitree-cyclonedds-doctor diagnose --robot g1 --iface eth0</code></pre>
+
+<table>
+  <thead><tr><th>Timeout Symptom</th><th>What Actually Broke</th><th>Exact Fix</th></tr></thead>
+  <tbody>
+    <tr><td><code>ChannelFactoryInitialize</code> hangs or throws DDS participant error</td><td><code>eth0</code> does not match your real wired adapter name (e.g. <code>enp3s0</code> or USB-C dongle <code>enx...</code>)</td><td>Run <code>ip -br link</code> and pass the exact wired NIC name to <code>ChannelFactoryInitialize(0, "&lt;NIC&gt;")</code></td></tr>
+    <tr><td>Participant creates cleanly, <code>rt/lowstate</code> stays <code>None</code></td><td>Workstation wired NIC sits outside Unitree G1 wired subnet (<code>192.168.123.x/24</code>) or Wi-Fi steals default route</td><td>Assign static IPv4 on the <code>192.168.123.x/24</code> subnet on the wired NIC and disable Wi-Fi during bench tests</td></tr>
+    <tr><td>Works in <code>unitree_sdk2</code> C++ locally, fails from ROS 2 Humble/Jazzy</td><td><code>ROS_LOCALHOST_ONLY=1</code>, Jazzy <code>ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST</code>, or FastDDS active instead of CycloneDDS</td><td>Set <code>RMW_IMPLEMENTATION=rmw_cyclonedds_cpp</code> and <code>ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET</code></td></tr>
+    <tr><td>Works at 10 Hz, drops frames or times out on Orin NX / lab switch</td><td>Managed switch blocks <code>239.255.0.1</code> multicast or <code>net.core.rmem_max</code> is still 212 KB</td><td>Generate unicast peer XML via <code>--peer-ip</code> and bump <code>net.core.rmem_max=10485760</code></td></tr>
+    <tr><td><code>ufw</code> silently drops RTPS discovery</td><td>Port range <code>7400:7421/udp</code> blocked on the wired interface</td><td>Run <code>sudo ufw allow in on &lt;NIC&gt; proto udp to any port 7400:7421</code></td></tr>
+  </tbody>
+</table>
+
+<h2>1. Generate a Clean Unicast or Multicast Config for G1 EDU</h2>
+<pre><code># Option A: Direct RJ45 cable or multicast-friendly bench switch
+unitree-cyclonedds-doctor generate-xml --iface enp3s0 --robot g1 --out cyclonedds.xml
+
+# Option B: University switch filtering 239.255.0.1 multicast (pass your G1 LAN IP)
+unitree-cyclonedds-doctor generate-xml --iface enp3s0 --robot g1 --peer-ip &lt;ROBOT_LAN_IP&gt; --out cyclonedds.xml
+
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+export ROS_DOMAIN_ID=0
+unset ROS_LOCALHOST_ONLY
+export ROS_AUTOMATIC_DISCOVERY_RANGE=SUBNET
+export CYCLONEDDS_URI=file://$PWD/cyclonedds.xml</code></pre>
+
+<h2>2. Verify Sim vs Hardware Domain Parity</h2>
+<p><code>unitree_mujoco</code> commonly runs on <code>Domain 1</code> while physical G1 EDU hardware defaults to <code>Domain 0</code>. Never carry a sim <code>ChannelFactoryInitialize(1)</code> call onto a live robot. Run the preflight checklist in <a href="https://huggingface.co/datasets/zbr/unitree-sim2real-preflight-bench/blob/main/docs/cyclonedds_day1_troubleshooting.md"><code>zbr/unitree-sim2real-preflight-bench</code></a> before releasing gantry support.</p>
+
+<div class="card">
+  <a class="btn btn-primary" href="https://github.com/guma-robots/unitree-cyclonedds-doctor">Star unitree-cyclonedds-doctor</a>
+  <a class="btn" href="https://www.lllrobots.com/en/insights/unitree-ros2-cyclonedds-dex5-r1-as2-lowlevel-troubleshooting-guide.html?utm_source=github_pages&amp;utm_medium=g1_timeout&amp;utm_campaign=docs">G1/R1/AS2 Low-Level Guide</a>
+  <a class="btn" href="https://www.lllrobots.com/en/contact.html?utm_source=github_pages&amp;utm_medium=g1_timeout&amp;utm_campaign=docs">Check G1 EDU Availability</a>
+</div>
+  <footer>
+    Maintained by <a href="https://www.lllrobots.com/en/?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">GUMA Robots Engineering</a> ·
+    <a href="https://robotandpet.com/en/guides/48-point-video-inspection.html?utm_source=github_pages&amp;utm_medium=footer&amp;utm_campaign=docs">JiFuBao 48-Pt Inspection</a> ·
+    <a href="https://huggingface.co/spaces/zbr/unitree-used-tco-48pt-calculator">HF Space TCO Calculator</a> ·
+    Always validate policies in <code>unitree_mujoco</code> or Isaac Lab with a gantry &amp; wired E-stop before live actuation.
+  </footer>
+</div>
+</body>
+</html>
